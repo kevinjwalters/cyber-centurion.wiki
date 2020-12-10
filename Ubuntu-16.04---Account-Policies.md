@@ -25,15 +25,19 @@ Many but not all Unix configuration files use the `#` (hash also know as [pound 
 
 ### Password policies - complexity
 
-TODO - add more.
+Page 11-13 in https://www.cybersecuritychallenge.org.uk/app/uploads/2020/08/3.-Linux_Auditing-and-Policies_formatted.pdf
+
+TODO - add more detail.
 
 ### Password policies - lockout
 
-TODO - add more.
+Page 14 in https://www.cybersecuritychallenge.org.uk/app/uploads/2020/08/3.-Linux_Auditing-and-Policies_formatted.pdf
+
+TODO - add more detail
 
 ### Per-account settings
 
-These are _not policies_ but some parameters can be set per account with the `passwd` command which is more often used for changing passwords. `sudo` will be required to change other accounts. Two excerpts from `man passwd`:
+These are _not policies_ but some parameters can be set per account with the `passwd` command which is more often used for changing passwords. `sudo` will be required to change other accounts where it can be used to set a new password without knowledge of the current one. Two excerpts from `man passwd`:
 
 >        -e, --expire
 >           Immediately expire an account's password. This in effect can force
