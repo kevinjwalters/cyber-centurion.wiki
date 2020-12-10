@@ -5,3 +5,23 @@
 ## Administration
 
 ## Further Reading
+
+### Home Directory Location
+
+The home directory can be set to anywhere in the file system. Human accounts will often be in the same directory and often in `/home` but this is not guaranteed and should not be assumed.
+
+Here is a summary counting the number of occurrence of the first directory in a path (home directory of `/var/run/sshd` would show up as `/var`):
+
+```
+$ getent passwd | awk -F: '{ split($6, dirs, "/"); print "/" dirs[2];}' | sort | uniq -c
+      1 /
+      3 /bin
+      1 /dev
+     23 /home
+      3 /nonexistent
+      1 /proc
+      1 /root
+      5 /run
+      2 /usr
+     22 /var
+```
