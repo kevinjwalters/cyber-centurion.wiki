@@ -1,4 +1,4 @@
-# Cyber Centurion (Cyber Patriot) Ubuntu 16.04 notes
+# CyberCenturion (CyberPatriot) Ubuntu 16.04 notes
 
 ## Categories
 
