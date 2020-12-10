@@ -2,8 +2,27 @@
 
 ## Categories
 
+The **Background** and **Further Reading** sections are for those that wish to understand more about the subject.
+
  * [[Account Policies|Ubuntu-16.04---Account-Policies]]
 
+## CyberPatriot
+
+From https://www.uscyberpatriot.org/competition/training-materials/training-modules
+
+ * [Unit 7: Introduction to Linux and Ubuntu](https://s3.amazonaws.com/cpvii/Training+materials/Unit+Seven+-+Introduction+to+Linux+and+Ubuntu.pdf)
+ * [Unit 8: Ubuntu Security](https://s3.amazonaws.com/cpvii/Training+materials/Unit+Eight+-+Ubuntu+Security.pdf)
+ * [Unit 9: Additional Training Topics and Tips](https://s3.amazonaws.com/cpvii/Training+materials/Unit+Nine+-+Additional+Topics+and+Resources.pdf)
+
+## CyberCenturion
+
+From https://www.cybersecuritychallenge.org.uk/linux-training-materials
+
+ * [Linux Introduction](https://www.cybersecuritychallenge.org.uk/app/uploads/2020/08/1.-Introduction-to-Linux_formatted.pdf).
+ * [Linux Users & Groups](https://www.cybersecuritychallenge.org.uk/app/uploads/2020/08/2.-Linux_Users-Groups-FINAL-formatted.pdf).
+ * [Auditing & Policies](https://www.cybersecuritychallenge.org.uk/app/uploads/2020/08/3.-Linux_Auditing-and-Policies_formatted.pdf).
+ * [Updates](https://www.cybersecuritychallenge.org.uk/app/uploads/2020/08/4.-Linux_-Updates_formatted.pdf).
+ * [Software](https://www.cybersecuritychallenge.org.uk/app/uploads/2020/08/5.-Linux_Software_formatted.pdf).
 
 ## Ubuntu Resources
 
