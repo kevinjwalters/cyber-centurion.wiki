@@ -4,6 +4,30 @@
 
 ## Administration
 
+### Per-account settings
+
+These are _not policies_ but some parameters can be set per account with the `passwd` command. From `man passwd`:
+
+>        -e, --expire
+>           Immediately expire an account's password. This in effect can force
+>           a user to change his/her password at the user's next login.
+
+>        -l, --lock
+>           Lock the password of the named account. This option disables a
+>           password by changing it to a value which matches no possible
+>           encrypted value (it adds a ´!´ at the beginning of the password).
+>
+>           Note that this does not disable the account. The user may still be
+>           able to login using another authentication token (e.g. an SSH key).
+>           To disable the account, administrators should use usermod
+>           --expiredate 1 (this set the account's expire date to Jan 2, 1970).
+
+>           Users with a locked password are not allowed to change their
+>           password.
+
+
+
+
 ## Further Reading
 
 ### Home Directory Location
