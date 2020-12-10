@@ -34,8 +34,11 @@ From https://www.cybersecuritychallenge.org.uk/linux-training-materials
 
 ## General Unix
 
+The quality of the answers is generally very good on these sites but the vernacular may be unusual for the uninitiated:
+
  * [Stack Overflow](https://stackoverflow.com/) - huge range of general computing and unix question-and-answers but answers will not necessarily apply or be tailored to Ubuntu.
- * [Server Fault](https://serverfault.com/)- system administration question-and-answers but answers will not necessarily apply or be tailored  to Ubuntu.
+ * [Unix & Linux Stack Exchange](https://unix.stackexchange.com/) - unix question-and-answers but answers will not necessarily apply or be tailored to Ubuntu and also may be found in Stack Overflow.
+ * [Server Fault Stack Exchange](https://serverfault.com/)- system administration question-and-answers but answers will not necessarily apply or be tailored  to Ubuntu.
 
 ## Standard Ubuntu Installation
 
