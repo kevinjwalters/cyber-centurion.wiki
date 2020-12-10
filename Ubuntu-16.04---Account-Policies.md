@@ -10,11 +10,26 @@ TODO - write about the peculiar world of minimum password durations.
 
 ### Password policies - lifetime
 
-From page 10 https://www.cybersecuritychallenge.org.uk/app/uploads/2020/08/3.-Linux_Auditing-and-Policies_formatted.pdf the `/etc/login.defs` text file offers some control here using the configuration directives `PASS_MAX_DAYS` and `PASS_MIN_DAYS`. `man login.defs` describes file contents.
+From page 10 https://www.cybersecuritychallenge.org.uk/app/uploads/2020/08/3.-Linux_Auditing-and-Policies_formatted.pdf the `/etc/login.defs` text file offers some control here using the configuration directives `PASS_MAX_DAYS` and `PASS_MIN_DAYS`. `man login.defs` describes file contents. Here's an example which shows extreme values, effectively disabling the feature:
+
+```
+$ egrep '(PASS_MAX_DAYS|PASS_MIN_DAYS)' /etc/login.defs
+#	PASS_MAX_DAYS	Maximum number of days a password may be used.
+#	PASS_MIN_DAYS	Minimum number of days allowed between password changes.
+PASS_MAX_DAYS	99999
+PASS_MIN_DAYS	0
+```
+
+Many but not all Unix configuration files use the `#` (hash also know as [pound sign](https://en.wikipedia.org/wiki/Number_sign) in the US and infrequently as octothorpe) character to indicate comments.
+
 
 ### Password policies - complexity
 
+TODO - add more.
+
 ### Password policies - lockout
+
+TODO - add more.
 
 ### Per-account settings
 
