@@ -18,7 +18,7 @@ From page 10 https://www.cybersecuritychallenge.org.uk/app/uploads/2020/08/3.-Li
 
 ### Per-account settings
 
-These are _not policies_ but some parameters can be set per account with the `passwd` command, `sudo` will be required to change other accounts. Two excerpts from `man passwd`:
+These are _not policies_ but some parameters can be set per account with the `passwd` command which is more often used for changing passwords. `sudo` will be required to change other accounts. Two excerpts from `man passwd`:
 
 >        -e, --expire
 >           Immediately expire an account's password. This in effect can force
