@@ -25,3 +25,14 @@ $ getent passwd | awk -F: '{ split($6, dirs, "/"); print "/" dirs[2];}' | sort |
       2 /usr
      22 /var
 ```
+
+Here's what some of the directories look like, first five, both the shell wildcard `*` expansion and `ls` are alphabetically ordered:
+
+``` 
+$ ls -ld /home/* | head -5
+drwxr-xr-x 11 bcoolidge  bcoolidge  4096 Nov 30 20:11 /home/bcoolidge
+drwxr-xr-x 11 jwinnfield jwinnfield 4096 Nov 30 20:11 /home/jwinnfield
+drwxr-xr-x 14 marwallace marwallace 4096 Nov 30 20:11 /home/marwallace
+drwxr-xr-x 11 miawallace miawallace 4096 Nov 30 20:11 /home/miawallace
+drwxr-xr-x 20 vvega      vvega      4096 Dec 10 15:21 /home/vvega
+```
