@@ -2,7 +2,7 @@
 
 ## Categories
 
-The **Background** and **Further Reading** sections are for those that wish to understand more about the subject.
+The **Background** and **Further Examples and Reading** sections are for those that wish to understand more about the subject.
 
  * [[Account Policies|Ubuntu-16.04---Account-Policies]]
  * [[Service Audting|Ubuntu-16.04---Service-Auditing]]
