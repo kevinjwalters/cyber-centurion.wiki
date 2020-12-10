@@ -2,14 +2,39 @@
 
 ## Background
 
-A [service](https://en.wikipedia.org/wiki/Windows_service) in this context is a term associated with Windows for processes which run independently from a human user, typically start-up during the operating system start-up near boot time and often provide a service accessible over the network. The ability to remotely access the service increases the [attack surface](https://en.wikipedia.org/wiki/Attack_surface) - this is extremely important to scrutinise for any Internet-facing services. A local service is likely to be accessible in some way so is also worthy of scrutiny. On Unix these processes are sometimes called daemons and may run independently or be managed by another process.
+A [service](https://en.wikipedia.org/wiki/Windows_service) in this context is a term associated with Windows for processes which run independently from a human user, typically start-up during the operating system start-up at boot time and often provide a service accessible over the network. The ability to remotely access a service increases the [attack surface](https://en.wikipedia.org/wiki/Attack_surface) - these are extremely important to scrutinise for any Internet-facing services. A local service is likely to be accessible in some way so is also worthy of scrutiny. On Unix these processes are sometimes called [daemons](https://en.wikipedia.org/wiki/Daemon_(computing)) and may run independently or be managed by another process.
 
 ## Administration
 
 Ubuntu uses [systemd](https://en.wikipedia.org/wiki/Systemd) to manage services but the `systemctl` command is used to administer this system.
 
+The `systemctl status` command on its own will list all services but it can also be use to look for processes with certain names, the following example looks for four sub-strings, the single quotes are important to stop the shell trying to match the command's arguments with files in the current directory:
+
+```
+$ systemctl status -n 0 --no-pager '*ftp*' '*ssh*' '*httpd*' '*smb*'
+● pure-ftpd.service
+   Loaded: loaded (/etc/init.d/pure-ftpd; bad; vendor preset: enabled)
+   Active: active (running) since Thu 2020-12-10 11:10:13 UTC; 10h ago
+     Docs: man:systemd-sysv-generator(8)
+  Process: 855 ExecStart=/etc/init.d/pure-ftpd start (code=exited, status=0/SUCCESS)
+    Tasks: 1 (limit: 512)
+   CGroup: /system.slice/pure-ftpd.service
+           └─1056 pure-ftpd (SERVER)
+
+● ssh.service - OpenBSD Secure Shell server
+   Loaded: loaded (/lib/systemd/system/ssh.service; enabled; vendor preset: enabled)
+   Active: active (running) since Thu 2020-12-10 11:10:15 UTC; 10h ago
+  Process: 1304 ExecReload=/bin/kill -HUP $MAINPID (code=exited, status=0/SUCCESS)
+ Main PID: 1076 (sshd)
+    Tasks: 1 (limit: 512)
+   CGroup: /system.slice/ssh.service
+           └─1076 /usr/sbin/sshd -D
+```
+
+The output of `systemctl status` can 
 A graphical tool called `bum` (boot-up manager) can be used to do basic management. This must run as root but does not have the feature to escalate privilege built-in so must be run from a terminal with `sudo bum`. This is shown on page 21 of https://s3.amazonaws.com/cpvii/Training+materials/Unit+Eight+-+Ubuntu+Security.pdf
 
+To turn-off a service completely it must be both stopped and disabled - the latter action prevents it from starting at the next reboot.
 
 ## Further Examples and Reading
 
