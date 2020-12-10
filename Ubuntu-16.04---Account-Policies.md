@@ -8,7 +8,7 @@
 
 ### Home Directory Location
 
-The home directory can be set to anywhere in the file system. Human accounts will often be in the same directory and often in `/home` but this is not guaranteed and should not be assumed.
+The home directory can be set to _anywhere_ in the file system including directories which do not exist. Human accounts will often be in the same directory and often in `/home` but this is not guaranteed and should not be assumed.
 
 Here is a summary counting the number of occurrence of the first directory in a path (home directory of `/var/run/sshd` would show up as `/var`):
 
