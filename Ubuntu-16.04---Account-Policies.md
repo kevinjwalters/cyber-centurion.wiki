@@ -37,6 +37,8 @@ These are _not policies_ but some parameters can be set per account with the `pa
 >           Users with a locked password are not allowed to change their
 >           password.
 
+There are manual entries for both the local `passwd` file (`/etc/passwd`) and the command `passwd`. `man -a passwd` will show all the manual entries in sequence for ambiguous cases like this.
+
 ## Further Examples and Reading
 
 ### Home Directory Location
