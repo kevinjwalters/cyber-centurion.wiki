@@ -1,3 +1,3 @@
-# Cyber Centurion (Cyber Patriot) Notes
+# CyberCenturion (CyberPatriot) Notes
 
 * [[Ubuntu 16.04|Ubuntu-16.04]]
