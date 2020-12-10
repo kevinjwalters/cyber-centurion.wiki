@@ -2,11 +2,23 @@
 
 ## Background
 
+TODO - write about the peculiar world of minimum password durations.
+
+[Pluggable Authentication Module (PAM)](https://en.wikipedia.org/wiki/Pluggable_authentication_module) system originates from Sun Microsystems and provides a mechanism to configure and add modules (shared libraries) to the operating system. Care is needed with configuration changes and _rigorous_ testing to ensure the change operates correctly and matches the desired security policy.
+
 ## Administration
+
+### Password policies - lifetime
+
+From page 10 https://www.cybersecuritychallenge.org.uk/app/uploads/2020/08/3.-Linux_Auditing-and-Policies_formatted.pdf the `/etc/login.defs` text file offers some control here using the configuration directives `PASS_MAX_DAYS` and `PASS_MIN_DAYS`. `man login.defs` describes file contents.
+
+### Password policies - complexity
+
+### Password policies - lockout
 
 ### Per-account settings
 
-These are _not policies_ but some parameters can be set per account with the `passwd` command. From `man passwd`:
+These are _not policies_ but some parameters can be set per account with the `passwd` command, `sudo` will be required to change other accounts. Two excerpts from `man passwd`:
 
 >        -e, --expire
 >           Immediately expire an account's password. This in effect can force
@@ -24,9 +36,6 @@ These are _not policies_ but some parameters can be set per account with the `pa
 
 >           Users with a locked password are not allowed to change their
 >           password.
-
-
-
 
 ## Further Reading
 
