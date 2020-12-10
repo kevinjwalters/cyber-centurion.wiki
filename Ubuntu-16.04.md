@@ -19,9 +19,9 @@ CyberPatriot competition. Teams may find it helpful to download a clean (i.e. wi
 ## Ubuntu Resources
 
  * [Ask Ubuntu](https://askubuntu.com/) - A Stack Exchange question-and-answer site for Ubuntu users and developers.
- * [Ubuntu Forum] [https://ubuntuforums.org/] - A community for Ubuntu support
- * [Ubuntu Manual] [https://ubuntu-manual.org/] - A beginner's guide to Ubuntu
- * [Ubuntu Trusty] [https://ubuntuguide.org/]- A wiki of resources to introduce users to Ubuntu
+ * [Ubuntu Forum](https://ubuntuforums.org/) - A community for Ubuntu support.
+ * [Ubuntu Manual](https://ubuntu-manual.org/) - A beginner's guide to Ubuntu.
+ * [Ubuntu Trusty](https://ubuntuguide.org/) - A wiki of resources to introduce users to Ubuntu.
 
 ## General Unix
 
