@@ -37,7 +37,7 @@ These are _not policies_ but some parameters can be set per account with the `pa
 >           Users with a locked password are not allowed to change their
 >           password.
 
-## Further Reading
+## Further Examples and Reading
 
 ### Home Directory Location
 
@@ -69,3 +69,29 @@ drwxr-xr-x 14 marwallace marwallace 4096 Nov 30 20:11 /home/marwallace
 drwxr-xr-x 11 miawallace miawallace 4096 Nov 30 20:11 /home/miawallace
 drwxr-xr-x 20 vvega      vvega      4096 Dec 10 15:21 /home/vvega
 ```
+
+### Sudo configuration
+
+The sudo command is typically configured by `/etc/sudoers` file. Here's an example of one showing the unix groups who can run certain commands.
+
+```
+$ sudo grep '^%' /etc/sudoers
+%admin ALL=(ALL) ALL
+%sudo	ALL=(ALL:ALL) ALL
+```
+
+In this case this is a little sloppy because the `admin` group does not exist:
+
+```
+$ getent group sudo
+sudo:x:27:marwallace,miawallace
+$ getent group admin
+$ echo $?
+2
+$ getent group admin || echo missing
+missing
+$ getent group admin || echo missing >&2  # send to standard error
+missing
+```
+
+The `getent` command returns nothing if the group is missing but it does set an exit code which can be inspected or tested for non-zero using the bourne shell's `||` operator.
