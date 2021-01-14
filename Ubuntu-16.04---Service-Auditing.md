@@ -30,8 +30,7 @@ $ systemctl status -n 0 --no-pager '*ftp*' '*ssh*' '*httpd*' '*smb*'
    CGroup: /system.slice/ssh.service
            └─1076 /usr/sbin/sshd -D
 ```
-
-The output of `systemctl status` can 
+ 
 A graphical tool called `bum` (boot-up manager) can be used to do basic management. This must run as root but does not have the feature to escalate privilege built-in so must be run from a terminal with `sudo bum`. This is shown on page 21 of https://s3.amazonaws.com/cpvii/Training+materials/Unit+Eight+-+Ubuntu+Security.pdf
 
 To turn-off a service completely it must be both stopped and disabled - the latter action prevents it from starting at the next reboot.
