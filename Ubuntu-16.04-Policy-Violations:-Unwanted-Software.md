@@ -15,15 +15,16 @@ A policy is likely to prohibit software which is not required for the role of a 
 "hacking tools" are a good example of this.
 
 A modern operating system will have a package manager to help managing software installation,
-deinstallation and inventory.
+de-installation (removal) and inventory.
 Locally installed software on Linux/Unix will tend to end up somewhere under `/usr` in the filesystem
 but a user can install files _to any part of the filesystem they can write to_ which can lead to software
 being installed elsewhere.
-If operation-system-level virtualization is used (e.g. Docker),
-further proliferation can occur with software being installed in multiple containers.
+If [operating-system-level virtualisation](https://en.wikipedia.org/wiki/OS-level_virtualization) is used (e.g. [Docker](https://en.wikipedia.org/wiki/Docker_(software))),
+further proliferation can occur with software being installed in multiple, isolated containers.
 
 Software which runs as a privileged user warrants extra scrutiny, more so if it offers a service over the network.
-The privilege escalation may be achieved using the Linux/Unix [setuid or setgid](https://en.wikipedia.org/wiki/Setuid) mechanism.
+The Linux/Unix [setuid or setgid](https://en.wikipedia.org/wiki/Setuid) mechanism may be used to legitimately escalate
+the privilege but bugs could also lead to [privilege escalation](https://en.wikipedia.org/wiki/Privilege_escalation) [vulnerabilities](https://en.wikipedia.org/wiki/Vulnerability_(computing)).
 
 ## Administration
 
