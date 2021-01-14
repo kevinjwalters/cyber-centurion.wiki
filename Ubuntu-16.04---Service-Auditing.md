@@ -2,7 +2,7 @@
 
 ## Background
 
-A [service](https://en.wikipedia.org/wiki/Windows_service) in this context is a term associated with Windows for processes which run independently from a human user, typically start-up during the operating system start-up at boot time and often provide a service accessible over the network. The ability to remotely access a service increases the [attack surface](https://en.wikipedia.org/wiki/Attack_surface) - these are extremely important to scrutinise for any Internet-facing services. A local service is likely to be accessible in some way so is also worthy of scrutiny. On Unix these processes are sometimes called [daemons](https://en.wikipedia.org/wiki/Daemon_(computing)) and may run independently or be managed by another process.
+A [service](https://en.wikipedia.org/wiki/Windows_service) in this context is a term associated with Windows for processes which run independently from a human user, typically start-up during the operating system start-up at boot time and often provide a service accessible over the network. The ability to remotely access a service increases the [attack surface](https://en.wikipedia.org/wiki/Attack_surface) - these are extremely important to scrutinise for any Internet-facing services. A local service is likely to be accessible in some way so is also worthy of scrutiny. On Unix these processes are sometimes called [daemons](https://en.wikipedia.org/wiki/Daemon_(computing)) and may run independently or be managed by another process. The process name for a daemon often ends with the letter **d**.
 
 ## Administration
 
