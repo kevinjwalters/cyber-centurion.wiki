@@ -6,6 +6,8 @@ The **Background** and **Further Examples and Reading** sections are for those t
 
  * [[Account Policies|Ubuntu-16.04---Account-Policies]]
  * [[Service Audting|Ubuntu-16.04---Service-Auditing]]
+ * Policy Violations
+   * [[Unwanted-Software|Ubuntu-16.04-Policy-Violations:-Unwanted-Software]]
 
 ## CyberPatriot
 
