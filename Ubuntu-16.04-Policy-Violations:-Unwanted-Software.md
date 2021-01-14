@@ -30,15 +30,17 @@ the privilege but bugs could also lead to [privilege escalation](https://en.wiki
 
 ## Administration
 
-Debian uses the Advanced Package Tool more commonly known by the three letter abbreviation and command name [apt](https://en.wikipedia.org/wiki/APT_(software)).
+Debian uses the Advanced Package Tool more commonly known by the three letter abbreviation and command name [apt](https://en.wikipedia.org/wiki/APT_(software)). This can install software including any dependencies.
 This in-turn uses the lower-level package manangement tool [dkpg](https://en.wikipedia.org/wiki/Dpkg).
 
 ### Installing software
 
-This is an example of installing the [lynis security auditing tool](https://cisofy.com/lynis/) using `apt`.
+Here is an example of installing the [lynis security auditing tool](https://cisofy.com/lynis/) using `apt`.
 
 TODO - stick lynis example here
 TODO - stick lynis example here
+
+Some examples may use `apt-get` which has a [slightly different common-line interface](https://askubuntu.com/questions/445384/what-is-the-difference-between-apt-and-apt-get).
 
 ### Removing software
 
@@ -47,18 +49,27 @@ TODO - stick lynis example here
 
 ## Contentious Software
 
-### Network related
+Some software below falls into multiple categories.
+
+### Network
 
 * [Wireshark](https://en.wikipedia.org/wiki/Wireshark) (old name Ethereal) - GUI network packet capture (sniffer) with sophisticated features including scripting. An add-on allows USB capture. Package name: `wireshark`.
 * [tshark](https://en.wikipedia.org/wiki/Wireshark) (old name Tethereal) - command-line version of Wireshark. Package name: `tshark` or `wireshark-cli`.
 * [Tcpdump](https://en.wikipedia.org/wiki/Tcpdump) - older, simple command-line network packet capture. Package name `tcpdump`.
-* [Aircrack-ng](https://en.wikipedia.org/wiki/Aircrack-ng) - Wi-Fi network software suite consisting of a packet capture (sniffer), packet injection and WEP and WPA/WPA2-PSK cracker. Package name: `aircrack-ng`
+* [Nmap](https://en.wikipedia.org/wiki/Nmap) - popular command-line host and port scanner. Package name `nmap`.
+* [Zenmap](https://en.wikipedia.org/wiki/Nmap) - GUI version of `nmap`. Package name `zenmap`.
+* [zmap](https://en.wikipedia.org/wiki/ZMap_(software)) - command-line host and port scanner similar to nmap. Package name `zmap`.
 
-### Password related
+### Wi-Fi Network
+
+* [Aircrack-ng](https://en.wikipedia.org/wiki/Aircrack-ng) - Wi-Fi network software suite consisting of a packet capture (sniffer), packet injection and WEP and WPA/WPA2-PSK cracker. Package name: `aircrack-ng`
+* [Kismet]() - wireless network and device detector, sniffer, [wardriving](https://en.wikipedia.org/wiki/Wardriving) tool, and Wireless [Intrusion Detection System](https://en.wikipedia.org/wiki/Intrusion_detection_system) (WIDS) framework. Package name: `kismet`.
+
+### Passwords and Hashes
 
 * [John the ripper](https://en.wikipedia.org/wiki/John_the_Ripper) - popular password and hash brute-forcing tool. Package name: `john`.
 * [Crack](https://en.wikipedia.org/wiki/Crack_(password_software)) - older password brute-forcing tool. Package name: `crack`.
-* [Ophcrack][https://en.wikipedia.org/wiki/Ophcrack) - password cracking tool for [LM Hashes](https://en.wikipedia.org/wiki/LAN_Manager#LM_hash_details) used from Windows. Package name: `ophcrack`.
+* [Ophcrack](https://en.wikipedia.org/wiki/Ophcrack) - password cracking tool for [LM Hashes](https://en.wikipedia.org/wiki/LAN_Manager#LM_hash_details) used from Windows. Package name: `ophcrack`.
 
 ### Niche
 
@@ -66,4 +77,24 @@ TODO - stick lynis example here
 
 ## Further Examples and Reading
 
-TODO
+### Inspecting software versions
+
+The `uname` command shows the version of Linux/Unix that's running.
+The output does not always relate to the version of the distribution - a text file in `/etc` with `release` in the name is used on many Linux distributions for this.
+
+```
+EXAMPLE
+```
+
+Command-line software often has an option to display the version.
+
+```
+EXAMPLE
+```
+
+This can also be checked using the package manager.
+
+```
+EXAMPLE
+```
+
