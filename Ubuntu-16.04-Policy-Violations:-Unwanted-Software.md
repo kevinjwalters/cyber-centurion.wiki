@@ -11,8 +11,10 @@ dependencies on other software which may or may not be installed and
 functionality overlap with existing software.
 The fine-grain parts of the policy may place additional restrictions on computers running more
 security-critical software or more exposed to attack vectors.
-A policy is likely to prohibit software which is not required for the role of a typical user -
-"hacking tools" are a good example of this.
+
+The policy is likely to prohibit software which is not required for the role of a typical user.
+"Hacking tools" are a good example of this although many of these tools have legitimate use for IT
+users for troubleshooting or debugging.
 
 A modern operating system will have a package manager to help managing software installation,
 de-installation (removal) and inventory.
@@ -28,5 +30,40 @@ the privilege but bugs could also lead to [privilege escalation](https://en.wiki
 
 ## Administration
 
+Debian uses the Advanced Package Tool more commonly known by the three letter abbreviation and command name [apt](https://en.wikipedia.org/wiki/APT_(software)).
+This in-turn uses the lower-level package manangement tool [dkpg](https://en.wikipedia.org/wiki/Dpkg).
+
+### Installing software
+
+This is an example of installing the [lynis security auditing tool](https://cisofy.com/lynis/) using `apt`.
+
+TODO - stick lynis example here
+TODO - stick lynis example here
+
+### Removing software
+
+TODO - stick lynis example here
+TODO - stick lynis example here
+
+## Contentious Software
+
+### Network related
+
+* [Wireshark](https://en.wikipedia.org/wiki/Wireshark) (old name Ethereal) - GUI network packet capture (sniffer) with sophisticated features including scripting. An add-on allows USB capture. Package name: `wireshark`.
+* [tshark](https://en.wikipedia.org/wiki/Wireshark) (old name Tethereal) - command-line version of Wireshark. Package name: `tshark` or `wireshark-cli`.
+* [Tcpdump](https://en.wikipedia.org/wiki/Tcpdump) - older, simple command-line network packet capture. Package name `tcpdump`.
+* [Aircrack-ng](https://en.wikipedia.org/wiki/Aircrack-ng) - Wi-Fi network software suite consisting of a packet capture (sniffer), packet injection and WEP and WPA/WPA2-PSK cracker. Package name: `aircrack-ng`
+
+### Password related
+
+* [John the ripper](https://en.wikipedia.org/wiki/John_the_Ripper) - popular password and hash brute-forcing tool. Package name: `john`.
+* [Crack](https://en.wikipedia.org/wiki/Crack_(password_software)) - older password brute-forcing tool. Package name: `crack`.
+* [Ophcrack][https://en.wikipedia.org/wiki/Ophcrack) - password cracking tool for [LM Hashes](https://en.wikipedia.org/wiki/LAN_Manager#LM_hash_details) used from Windows. Package name: `ophcrack`.
+
+### Niche
+
+* [pdfcrack](https://sourceforge.net/projects/pdfcrack/) - command line, password recovery tool for PDF files. Package name: `pdfcrack`.
+
 ## Further Examples and Reading
 
+TODO
