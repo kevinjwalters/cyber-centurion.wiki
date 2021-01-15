@@ -200,6 +200,8 @@ zenmap/xenial,now 7.01-2ubuntu2 all [installed]
 zmap/xenial,now 2.1.1-2 i386 [installed]
 ```
 
+### Removing software and Dependencies
+
 The file glob `*crack*` will also find relatively harmless libraries which may be used to for password quality
 checks to _improve_ security, for example `libcrack2` and `cracklib-runtime` packages:
 
@@ -212,7 +214,7 @@ cracklib-runtime/xenial-updates,now 2.9.2-1ubuntu1 i386 [installed]
 libcrack2/xenial-updates,now 2.9.2-1ubuntu1 i386 [installed]
 ```
 
-Using `apt autoremove` to remove the Crack program and its dependencies, the libraries can be seen to remain afterwards:
+Using `apt autoremove` to remove the [Crack program](https://en.wikipedia.org/wiki/Crack_(password_software)) and its dependencies, the libraries can be seen to remain afterwards:
 
 ```
 $ apt autoremove crack
