@@ -176,7 +176,7 @@ zmap/xenial,now 2.1.1-2 i386 [installed]
 
 ## Contentious Software
 
-Each piece of software below is put into a broad category but some falls into multiple categories.
+Each piece of software below is put into a broad category but some fall into multiple categories.
 
 ### Network
 
@@ -224,9 +224,11 @@ It is often used for sharing copyright material and other illicit files.
 
 ### Games
 
+TODO - LIST A FEW.
+
 ### Media Systems
 
-
+TODO - LIST A FEW.
 
 ## Further Examples and Reading
 
