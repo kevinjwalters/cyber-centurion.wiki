@@ -33,23 +33,150 @@ the privilege but bugs could also lead to [privilege escalation](https://en.wiki
 Debian uses the Advanced Package Tool more commonly known by the three letter abbreviation and command name [apt](https://en.wikipedia.org/wiki/APT_(software)). This can install software including any dependencies.
 This in-turn uses the lower-level package manangement tool [dkpg](https://en.wikipedia.org/wiki/Dpkg).
 
+**Warning**: `apt` and `apt-get` use a confusing and at times risky mix of [filename globbing](https://en.wikipedia.org/wiki/Glob_(programming)) and [regular expression](https://en.wikipedia.org/wiki/Regular_expression). Be very careful if attempting to specify multiple packages using `*`, `?`, `[]` or `|` particularly with `-y` option.
+
 ### Installing software
 
-Here is an example of installing the [lynis security auditing tool](https://cisofy.com/lynis/) using `apt`.
+Here is an example of installing the [lynis security auditing tool](https://cisofy.com/lynis/) for Linux/Unix/macOS using `apt`. The dependencies are inspected and any packages needed which are not already present are installed too.
 
-TODO - stick lynis example here
-TODO - stick lynis example here
+```
+$ sudo apt install lynis
+[sudo] password for kjw: 
+Reading package lists... Done
+Building dependency tree       
+Reading state information... Done
+The following packages were automatically installed and are no longer required:
+  libblas-common libblas3 lua-lpeg python-bs4 python-chardet python-html5lib
+  python-lxml python-pkg-resources python-six
+Use 'sudo apt autoremove' to remove them.
+The following additional packages will be installed:
+  menu
+Suggested packages:
+  menu-l10n gksu | kde-runtime | ktsuss
+The following NEW packages will be installed:
+  lynis menu
+0 upgraded, 2 newly installed, 0 to remove and 424 not upgraded.
+Need to get 485 kB of archives.
+After this operation, 2,405 kB of additional disk space will be used.
+Do you want to continue? [Y/n] y
+Get:1 http://us.archive.ubuntu.com/ubuntu xenial/universe i386 lynis all 2.1.1-1 [129 kB]
+Get:2 http://us.archive.ubuntu.com/ubuntu xenial-updates/universe i386 menu i386 2.1.47ubuntu1.16.04.1 [356 kB]
+Fetched 485 kB in 1s (450 kB/s)
+Selecting previously unselected package lynis.
+(Reading database ... 177512 files and directories currently installed.)
+Preparing to unpack .../archives/lynis_2.1.1-1_all.deb ...
+Unpacking lynis (2.1.1-1) ...
+Selecting previously unselected package menu.
+Preparing to unpack .../menu_2.1.47ubuntu1.16.04.1_i386.deb ...
+Unpacking menu (2.1.47ubuntu1.16.04.1) ...
+Processing triggers for man-db (2.7.5-1) ...
+Processing triggers for gnome-menus (3.13.3-6ubuntu3.1) ...
+Processing triggers for desktop-file-utils (0.22-1ubuntu5.2) ...
+Processing triggers for bamfdaemon (0.5.3~bzr0+16.04.20180209-0ubuntu1) ...
+Rebuilding /usr/share/applications/bamf-2.index...
+Processing triggers for mime-support (3.59ubuntu1) ...
+Processing triggers for install-info (6.1.0.dfsg.1-5) ...
+Processing triggers for doc-base (0.10.7) ...
+Processing 1 added doc-base file...
+Setting up lynis (2.1.1-1) ...
+Setting up menu (2.1.47ubuntu1.16.04.1) ...
+Processing triggers for menu (2.1.47ubuntu1.16.04.1) ...
+```
 
 Some examples may use `apt-get` which has a [slightly different common-line interface](https://askubuntu.com/questions/445384/what-is-the-difference-between-apt-and-apt-get).
 
 ### Removing software
 
-TODO - stick lynis example here
-TODO - stick lynis example here
+`apt remove` can be used to remove one or more packages.
+
+```
+$ sudo apt remove lynis
+Reading package lists... Done
+Building dependency tree       
+Reading state information... Done
+The following packages were automatically installed and are no longer required:
+  libblas-common libblas3 lua-lpeg menu python-bs4 python-chardet python-html5lib python-lxml
+  python-pkg-resources python-six
+Use 'sudo apt autoremove' to remove them.
+The following packages will be REMOVED:
+  lynis
+0 upgraded, 0 newly installed, 1 to remove and 424 not upgraded.
+After this operation, 957 kB disk space will be freed.
+Do you want to continue? [Y/n] y
+(Reading database ... 177783 files and directories currently installed.)
+Removing lynis (2.1.1-1) ...
+Processing triggers for gnome-menus (3.13.3-6ubuntu3.1) ...
+Processing triggers for desktop-file-utils (0.22-1ubuntu5.2) ...
+Processing triggers for bamfdaemon (0.5.3~bzr0+16.04.20180209-0ubuntu1) ...
+Rebuilding /usr/share/applications/bamf-2.index...
+Processing triggers for mime-support (3.59ubuntu1) ...
+Processing triggers for man-db (2.7.5-1) ...
+Processing triggers for menu (2.1.47ubuntu1.16.04.1) ...
+```
+
+The output is unusually verbose for a unix command and offers the tip that `apt autoremove` will remove the dependencies too.
+The dependency analysis does not extend to usage on the machine.
+Users or software not installed using `apt` may still be using those packages.
+
+If there is any configuration associated with the software it can be removed with `apt purge`.
+
+```
+$ sudo apt purge lynis
+Reading package lists... Done
+Building dependency tree       
+Reading state information... Done
+The following packages were automatically installed and are no longer required:
+  libblas-common libblas3 lua-lpeg menu python-bs4 python-chardet python-html5lib python-lxml
+  python-pkg-resources python-six
+Use 'sudo apt autoremove' to remove them.
+The following packages will be REMOVED:
+  lynis*
+0 upgraded, 0 newly installed, 1 to remove and 424 not upgraded.
+After this operation, 0 B of additional disk space will be used.
+Do you want to continue? [Y/n] y
+(Reading database ... 177703 files and directories currently installed.)
+Removing lynis (2.1.1-1) ...
+Purging configuration files for lynis (2.1.1-1) ...
+Processing triggers for menu (2.1.47ubuntu1.16.04.1) ...
+```
+
+### Listing installed software
+
+`apt` can list all of the packages but this is likely to be thousands of lines long.
+This operation can be performed by any user, hence the absence of use of `sudo`. 
+
+```
+$ apt list --installed > /tmp/all-software.txt
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+$ wc -l /tmp/all-software.txt
+1764 /tmp/all-software.txt
+$ head /tmp/all-software.txt
+Listing...
+a11y-profile-manager-indicator/xenial,now 0.1.10-0ubuntu3 i386 [installed]
+account-plugin-facebook/xenial,now 0.12+16.04.20160126-0ubuntu1 all [installed]
+account-plugin-flickr/xenial,now 0.12+16.04.20160126-0ubuntu1 all [installed]
+account-plugin-google/xenial,now 0.12+16.04.20160126-0ubuntu1 all [installed]
+accountsservice/now 0.6.40-2ubuntu11.3 i386 [installed,upgradable to: 0.6.40-2ubuntu11.6]
+acl/xenial,now 2.2.52-3 i386 [installed]
+acpi-support/xenial,now 0.142 i386 [installed]
+acpid/xenial,now 1:2.0.26-1ubuntu2 i386 [installed]
+activity-log-manager/xenial-updates,now 0.9.7-0ubuntu23.16.04.1 i386 [installed]
+```
+
+The `apt list` sub-command can also be used with [filename globs](https://en.wikipedia.org/wiki/Glob_(programming)) and multiple names to look for several packages at once, this example looks for `zmap`, `nmap` and `zenmap` which are all installed:
+
+```
+$ apt list '[zn]map' zenmap --installed
+Listing... Done
+nmap/xenial,now 7.01-2ubuntu2 i386 [installed]
+zenmap/xenial,now 7.01-2ubuntu2 all [installed]
+zmap/xenial,now 2.1.1-2 i386 [installed]
+```
 
 ## Contentious Software
 
-Some software below falls into multiple categories.
+Each piece of software below is put into a broad category but some falls into multiple categories.
 
 ### Network
 
@@ -58,22 +185,48 @@ Some software below falls into multiple categories.
 * [Tcpdump](https://en.wikipedia.org/wiki/Tcpdump) - older, simple command-line network packet capture. Package name `tcpdump`.
 * [Nmap](https://en.wikipedia.org/wiki/Nmap) - popular command-line host and port scanner. Package name `nmap`.
 * [Zenmap](https://en.wikipedia.org/wiki/Nmap) - GUI version of `nmap`. Package name `zenmap`.
-* [zmap](https://en.wikipedia.org/wiki/ZMap_(software)) - command-line host and port scanner similar to nmap. Package name `zmap`.
+* [ZMap](https://en.wikipedia.org/wiki/ZMap_(software)) - command-line host and port scanner similar to nmap. Package name `zmap`.
 
 ### Wi-Fi Network
 
 * [Aircrack-ng](https://en.wikipedia.org/wiki/Aircrack-ng) - Wi-Fi network software suite consisting of a packet capture (sniffer), packet injection and WEP and WPA/WPA2-PSK cracker. Package name: `aircrack-ng`
-* [Kismet]() - wireless network and device detector, sniffer, [wardriving](https://en.wikipedia.org/wiki/Wardriving) tool, and Wireless [Intrusion Detection System](https://en.wikipedia.org/wiki/Intrusion_detection_system) (WIDS) framework. Package name: `kismet`.
+* [Kismet](https://en.wikipedia.org/wiki/Kismet_(software)) - wireless network and device detector, sniffer, [wardriving](https://en.wikipedia.org/wiki/Wardriving) tool, and Wireless [Intrusion Detection System](https://en.wikipedia.org/wiki/Intrusion_detection_system) (WIDS) framework. Package name: `kismet`.
 
 ### Passwords and Hashes
 
 * [John the ripper](https://en.wikipedia.org/wiki/John_the_Ripper) - popular password and hash brute-forcing tool. Package name: `john`.
 * [Crack](https://en.wikipedia.org/wiki/Crack_(password_software)) - older password brute-forcing tool. Package name: `crack`.
-* [Ophcrack](https://en.wikipedia.org/wiki/Ophcrack) - password cracking tool for [LM Hashes](https://en.wikipedia.org/wiki/LAN_Manager#LM_hash_details) used from Windows. Package name: `ophcrack`.
+* [Ophcrack](https://en.wikipedia.org/wiki/Ophcrack) - brute-forcing tool for [LM Hashes](https://en.wikipedia.org/wiki/LAN_Manager#LM_hash_details) used from Windows. Package name: `ophcrack`.
+* [Hydra](https://en.wikipedia.org/wiki/Hydra_(software)) - network login brute-forcing. Package name `hydra`.
+* [Truecrack](https://tools.kali.org/password-attacks/truecrack) - a brute-forcing tool for [TrueCrypt](https://en.wikipedia.org/wiki/TrueCrypt) volumes. Package name: `truecrack`.
+
+### Vulnerability Scanners
+
+* [Lynis](https://en.wikipedia.org/wiki/Lynis)
+* [Nessus](https://en.wikipedia.org/wiki/Nessus_(software))
+* [Nikto](https://en.wikipedia.org/wiki/Nikto_(vulnerability_scanner))
+
+### File Sharing
+
+[BitTorrent](https://en.wikipedia.org/wiki/BitTorrent) is protocol for efficient peer-to-peer file sharing.
+It is often used for sharing copyright material and other illicit files.
+
+* [FrostWire](https://en.wikipedia.org/wiki/FrostWire) - a BitTorrent client. Package name: `frostwire`.
+* [Vuze](https://en.wikipedia.org/wiki/Vuze) - a BitTorrent client. Package name: `vuze`.
+
+### General Utilities
+
+ * [Netcat](https://en.wikipedia.org/wiki/Netcat) - useful command-line tool for sending or receiving data over TCP or UDP, called both `netcat` and `nc`. This harmless sounding tool is sometimes abused by [exploits](https://en.wikipedia.org/wiki/Exploit_(computer_security)) to provide remote access across network. Package name: 'netcat`, also `netcat-openbsd` or `netcat-traditional`.
 
 ### Niche
 
 * [pdfcrack](https://sourceforge.net/projects/pdfcrack/) - command line, password recovery tool for PDF files. Package name: `pdfcrack`.
+
+### Games
+
+### Media Systems
+
+
 
 ## Further Examples and Reading
 
@@ -83,18 +236,34 @@ The `uname` command shows the version of Linux/Unix that's running.
 The output does not always relate to the version of the distribution - a text file in `/etc` with `release` in the name is used on many Linux distributions for this.
 
 ```
-EXAMPLE
+$ uname -a
+Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+
+```
+$ cat /etc/lsb-release 
+DISTRIB_ID=Ubuntu
+DISTRIB_RELEASE=16.04
+DISTRIB_CODENAME=xenial
+DISTRIB_DESCRIPTION="Ubuntu 16.04.6 LTS"
 ```
 
 Command-line software often has an option to display the version.
 
 ```
-EXAMPLE
+$ apt --version
+apt 1.2.29 (i386)
+$ dpkg --version
+Debian 'dpkg' package management program version 1.18.4 (i386).
+This is free software; see the GNU General Public License version 2 or
+later for copying conditions. There is NO warranty.
 ```
 
-This can also be checked using the package manager.
+This can also be checked using the package manager without having to execute the command(s).
+It will rarely match when there are multiple commands bundled into a package but in this case they are the same.
 
 ```
-EXAMPLE
+$ apt list apt dpkg --installed
+Listing... Done
+apt/now 1.2.29ubuntu0.1 i386 [installed,upgradable to: 1.2.32ubuntu0.2]
+dpkg/now 1.18.4ubuntu1.5 i386 [installed,upgradable to: 1.18.4ubuntu1.6]
 ```
-
