@@ -159,8 +159,10 @@ This operation can be performed by any user, hence the absence of use of `sudo`.
 $ apt list --installed > /tmp/all-software.txt  # redirect the voluminous output to a file
 
 WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
 $ wc -l /tmp/all-software.txt  # count the number of lines
 1764 /tmp/all-software.txt
+
 $ head /tmp/all-software.txt  # inspect first ten lines
 Listing...
 a11y-profile-manager-indicator/xenial,now 0.1.10-0ubuntu3 i386 [installed]
@@ -292,15 +294,15 @@ It is often used for sharing copyright material and other illicit files.
 
 ### Games
 
-TODO - LIST A FEW.
+**TODO** - LIST A FEW.
 
 ### Media Systems
 
-TODO - LIST A FEW.
+**TODO** - LIST A FEW.
 
 ### Software using Cleartext Protocols
 
-TODO - LIST A FEW.
+**TODO** - LIST A FEW.
 
 
 ## Further Examples and Reading
@@ -313,9 +315,7 @@ The output of `uname` does not always relate to the version of the distribution 
 ```
 $ uname -a
 Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
-```
 
-```
 $ cat /etc/lsb-release 
 DISTRIB_ID=Ubuntu
 DISTRIB_RELEASE=16.04
@@ -328,6 +328,7 @@ Command-line software often has an option to display the version.
 ```
 $ apt --version
 apt 1.2.29 (i386)
+
 $ dpkg --version
 Debian 'dpkg' package management program version 1.18.4 (i386).
 This is free software; see the GNU General Public License version 2 or
