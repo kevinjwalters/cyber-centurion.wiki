@@ -13,8 +13,9 @@ The fine-grain parts of the policy may place additional restrictions on computer
 security-critical software or more exposed to attack vectors.
 
 The policy is likely to prohibit software which is not required for the role of a typical user.
-"Hacking tools" are a good example of this although many of these tools have legitimate use for IT
-users for troubleshooting or debugging.
+"Hacking tools" are a good example of this although some of these tools have legitimate use within
+the IT group. Operations staff and software developers may use some for troubleshooting or debugging
+and security staff and auditors may use others.
 
 A modern operating system will have a package manager to help managing software installation,
 de-installation (removal) and inventory.
@@ -202,7 +203,7 @@ Each piece of software below is put into a broad category but some fall into mul
 
 ### Vulnerability Scanners
 
-* [Lynis](https://en.wikipedia.org/wiki/Lynis)
+* [Lynis](https://en.wikipedia.org/wiki/Lynis) - a useful audit tool which runs locally and checks many things. Package name: `lynis`
 * [Nessus](https://en.wikipedia.org/wiki/Nessus_(software))
 * [Nikto](https://en.wikipedia.org/wiki/Nikto_(vulnerability_scanner))
 
