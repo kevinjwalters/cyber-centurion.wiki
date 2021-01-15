@@ -2,13 +2,9 @@
 
 ## Background
 
-An organisation is likely to have a policy on what software can be installed on the computers
-it uses. This may vary for different groups of computers depending on the applications that
-are intended to run on each group. It is common to have an approval procedure for vetting requests
-for new software that will consider factors like licences,
-cost including support and maintenance (e.g. patching),
-dependencies on other software which may or may not be installed and 
-functionality overlap with existing software.
+An organisation should have a policy on what software can be installed on the computers
+it uses and administers.
+This may vary for different groups of computers depending on the applications that are intended to run on each group.
 The fine-grain parts of the policy may place additional restrictions on computers running more
 security-critical software or more exposed to attack vectors.
 
@@ -17,28 +13,35 @@ The policy is likely to prohibit software which is not required for the role of 
 the IT group. Operations staff and software developers may use some for troubleshooting or debugging
 and security staff and auditors may use others.
 
-A modern operating system will have a package manager to help managing software installation,
+A modern operating system will have a package manager to help manage local software installation,
 de-installation (removal) and inventory.
 Locally installed software on Linux/Unix will tend to end up somewhere under `/usr` in the filesystem
 but a user can install files _to any part of the filesystem they can write to_ which can lead to software
 being installed elsewhere.
 If [operating-system-level virtualisation](https://en.wikipedia.org/wiki/OS-level_virtualization) is used (e.g. [Docker](https://en.wikipedia.org/wiki/Docker_(software))),
-further proliferation can occur with software being installed in multiple, isolated containers.
+further proliferation can occur with software being installed in 
+multiple, isolated containers.
 
 Software which runs as a privileged user warrants extra scrutiny, more so if it offers a service over the network.
 The Linux/Unix [setuid or setgid](https://en.wikipedia.org/wiki/Setuid) mechanism may be used to legitimately escalate
-the privilege but bugs could also lead to [privilege escalation](https://en.wikipedia.org/wiki/Privilege_escalation) [vulnerabilities](https://en.wikipedia.org/wiki/Vulnerability_(computing)).
+the privilege level but bugs can lead to [privilege escalation](https://en.wikipedia.org/wiki/Privilege_escalation) [vulnerabilities](https://en.wikipedia.org/wiki/Vulnerability_(computing)) so this must be used only when absolutely necessary.
+
+It is common to have an approval procedure for vetting requests
+for new software that will consider factors like licences,
+cost including support and maintenance (e.g. [patching](https://en.wikipedia.org/wiki/Patch_(computing))),
+dependencies on other software which may or may not be installed and 
+functionality overlap with existing software.
 
 ## Administration
 
 Debian uses the Advanced Package Tool more commonly known by the three letter abbreviation and command name [apt](https://en.wikipedia.org/wiki/APT_(software)). This can install software including any dependencies.
 This in-turn uses the lower-level package manangement tool [dkpg](https://en.wikipedia.org/wiki/Dpkg).
 
-**Warning**: `apt` and `apt-get` use a confusing and at times risky mix of [filename globbing](https://en.wikipedia.org/wiki/Glob_(programming)) and [regular expression](https://en.wikipedia.org/wiki/Regular_expression). Be very careful if attempting to specify multiple packages using `*`, `?`, `[]` or `|` particularly with `-y` option.
+**Warning**: `apt` and `apt-get` use a confusing and at times risky mix of [filename globbing](https://en.wikipedia.org/wiki/Glob_(programming)) and [regular expression](https://en.wikipedia.org/wiki/Regular_expression). Be very careful if attempting to specify multiple packages using `*`, `?`, `[]` or `|` for removal operations, particularly with `-y` option.
 
 ### Installing software
 
-Here is an example of installing the [lynis security auditing tool](https://cisofy.com/lynis/) for Linux/Unix/macOS using `apt`. The dependencies are inspected and any packages needed which are not already present are installed too.
+Here is an example of installing the [lynis security auditing tool](https://cisofy.com/lynis/) for Linux/Unix/macOS using `apt`. The dependencies are inspected and any other packages which are needed and not present are installed too.
 
 ```
 $ sudo apt install lynis
