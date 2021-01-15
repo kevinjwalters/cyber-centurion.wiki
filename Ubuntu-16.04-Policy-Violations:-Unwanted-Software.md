@@ -5,8 +5,9 @@
 An organisation should have a policy on what software can be installed on the computers
 it uses and administers.
 This may vary for different groups of computers depending on the applications that are intended to run on each group.
-The fine-grain parts of the policy may place additional restrictions on computers running more
-security-critical software or more exposed to attack vectors.
+The fine-grain parts of the policy may place additional restrictions on computers running
+security-critical software, ones with a large [attack surface](https://en.wikipedia.org/wiki/Attack_surface)
+or those providing Internet facing services.
 
 The policy is likely to prohibit software which is not required for the role of a typical user.
 "Hacking tools" are a good example of this although some of these tools have legitimate use within
@@ -15,7 +16,7 @@ and security staff and auditors may use others.
 
 A modern operating system will have a package manager to help manage local software installation,
 de-installation (removal) and inventory.
-Locally installed software on Linux/Unix will tend to end up somewhere under `/usr` in the filesystem
+Locally installed software on Linux/Unix tends to end up somewhere under `/usr` in the filesystem
 but a user can install files _to any part of the filesystem they can write to_ which can lead to software
 being installed elsewhere.
 If [operating-system-level virtualisation](https://en.wikipedia.org/wiki/OS-level_virtualization) is used (e.g. [Docker](https://en.wikipedia.org/wiki/Docker_(software))),
@@ -31,13 +32,18 @@ for new software that will consider factors like licences,
 cost including support and maintenance (e.g. [patching](https://en.wikipedia.org/wiki/Patch_(computing))),
 dependencies on other software which may or may not be installed and 
 functionality overlap with existing software.
+[Denial Of Service (DOS)](https://en.wikipedia.org/wiki/Denial-of-service_attack) attacks are associated with
+[malicious actors](https://en.wikipedia.org/wiki/Threat_actor) and typically high loads
+but an enforced licence with an expiry date can be just as effective if it is not tracked and 
+accidentally expires
+causing an [outage](https://en.wikipedia.org/wiki/Downtime) (a loss of [availability](https://en.wikipedia.org/wiki/Information_security#Key_concepts)).
 
 ## Administration
 
 Debian uses the Advanced Package Tool more commonly known by the three letter abbreviation and command name [apt](https://en.wikipedia.org/wiki/APT_(software)). This can install software including any dependencies.
-This in-turn uses the lower-level package manangement tool [dkpg](https://en.wikipedia.org/wiki/Dpkg).
+This in-turn uses the lower-level package management tool [dkpg](https://en.wikipedia.org/wiki/Dpkg).
 
-**Warning**: `apt` and `apt-get` use a confusing and at times risky mix of [filename globbing](https://en.wikipedia.org/wiki/Glob_(programming)) and [regular expression](https://en.wikipedia.org/wiki/Regular_expression). Be very careful if attempting to specify multiple packages using `*`, `?`, `[]` or `|` for removal operations, particularly with `-y` option.
+**Warning**: `apt` and `apt-get` use a confusing and at times risky mix of [filename globbing](https://en.wikipedia.org/wiki/Glob_(programming)) and [regular expression](https://en.wikipedia.org/wiki/Regular_expression). Be very careful if attempting to specify multiple packages using `*`, `?`, `[]` or `|` for removal operations, particularly with the `-y` option which disables interactive prompts.
 
 ### Installing software
 
@@ -150,12 +156,12 @@ Processing triggers for menu (2.1.47ubuntu1.16.04.1) ...
 This operation can be performed by any user, hence the absence of use of `sudo`. 
 
 ```
-$ apt list --installed > /tmp/all-software.txt
+$ apt list --installed > /tmp/all-software.txt  # redirect the voluminous output to a file
 
 WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
-$ wc -l /tmp/all-software.txt
+$ wc -l /tmp/all-software.txt  # count the number of lines
 1764 /tmp/all-software.txt
-$ head /tmp/all-software.txt
+$ head /tmp/all-software.txt  # inspect first ten lines
 Listing...
 a11y-profile-manager-indicator/xenial,now 0.1.10-0ubuntu3 i386 [installed]
 account-plugin-facebook/xenial,now 0.12+16.04.20160126-0ubuntu1 all [installed]
@@ -168,7 +174,7 @@ acpid/xenial,now 1:2.0.26-1ubuntu2 i386 [installed]
 activity-log-manager/xenial-updates,now 0.9.7-0ubuntu23.16.04.1 i386 [installed]
 ```
 
-The `apt list` sub-command can also be used with [filename globs](https://en.wikipedia.org/wiki/Glob_(programming)) and multiple names to look for several packages at once, this example looks for `zmap`, `nmap` and `zenmap` which are all installed:
+The `apt list` sub-command can also be used with [filename globs](https://en.wikipedia.org/wiki/Glob_(programming)) and multiple names to look for several packages at once, this example looks for `zmap`, `nmap` and `zenmap` which are all installed, the single quotes are important:
 
 ```
 $ apt list '[zn]map' zenmap --installed
@@ -177,6 +183,64 @@ nmap/xenial,now 7.01-2ubuntu2 i386 [installed]
 zenmap/xenial,now 7.01-2ubuntu2 all [installed]
 zmap/xenial,now 2.1.1-2 i386 [installed]
 ```
+
+If the file glob of `'*map'` is used it is highly likely to return a few unrelated packages,
+the example below includes `gucharmap` ([GNOME Character Map](https://en.wikipedia.org/wiki/GNOME_Character_Map) - a desktop tool to show and select Unicode characters):
+
+```
+$ apt list '*map' --installed
+Listing... Done
+gucharmap/xenial,now 1:3.18.2-1ubuntu1 i386 [installed]
+nmap/xenial,now 7.01-2ubuntu2 i386 [installed]
+python-nmap/xenial,now 0.5.0-1-1 all [installed]
+python3-nmap/xenial,now 0.5.0-1-1 all [installed]
+zenmap/xenial,now 7.01-2ubuntu2 all [installed]
+zmap/xenial,now 2.1.1-2 i386 [installed]
+```
+
+The file glob `*crack*` will also find relatively harmless libraries which may be used to for password quality
+checks to _improve_ security, for example `libcrack2` and `cracklib-runtime` packages:
+
+```
+$ apt list '*crack*' --installed
+Listing... Done
+crack/xenial,now 5.0a-9.3 i386 [installed]
+crack-common/xenial,now 5.0a-9.3 all [installed,automatic]
+cracklib-runtime/xenial-updates,now 2.9.2-1ubuntu1 i386 [installed]
+libcrack2/xenial-updates,now 2.9.2-1ubuntu1 i386 [installed]
+```
+
+Using `apt autoremove` to remove the Crack program and its dependencies, the libraries can be seen to remain afterwards:
+
+```
+$ apt autoremove crack
+E: Could not open lock file /var/lib/dpkg/lock-frontend - open (13: Permission denied)
+E: Unable to acquire the dpkg frontend lock (/var/lib/dpkg/lock-frontend), are you root?
+$ sudo apt autoremove crack
+Reading package lists... Done
+Building dependency tree       
+Reading state information... Done
+The following packages will be REMOVED:
+  crack crack-common menu netcat-traditional
+0 upgraded, 0 newly installed, 4 to remove and 424 not upgraded.
+After this operation, 9,313 kB disk space will be freed.
+Do you want to continue? [Y/n] y
+(Reading database ... 179164 files and directories currently installed.)
+Removing crack (5.0a-9.3) ...
+Removing crack-common (5.0a-9.3) ...
+Removing menu (2.1.47ubuntu1.16.04.1) ...
+Removing netcat-traditional (1.10-41) ...
+Processing triggers for man-db (2.7.5-1) ...
+Processing triggers for doc-base (0.10.7) ...
+Processing 3 removed doc-base files...
+Processing triggers for install-info (6.1.0.dfsg.1-5) ...
+
+$ apt list '*crack*' --installed
+Listing... Done
+cracklib-runtime/xenial-updates,now 2.9.2-1ubuntu1 i386 [installed]
+libcrack2/xenial-updates,now 2.9.2-1ubuntu1 i386 [installed]
+```
+
 
 ## Contentious Software
 
