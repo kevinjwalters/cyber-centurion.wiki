@@ -241,11 +241,12 @@ TODO - LIST A FEW.
 ### Inspecting software versions
 
 The `uname` command shows the version of Linux/Unix that's running.
-The output does not always relate to the version of the distribution - a text file in `/etc` with `release` in the name is used on many Linux distributions for this.
+The output of `uname` does not always relate to the version of the distribution - a text file in `/etc` with `release` in the name is used on many Linux distributions for this.
 
 ```
 $ uname -a
 Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+```
 
 ```
 $ cat /etc/lsb-release 
