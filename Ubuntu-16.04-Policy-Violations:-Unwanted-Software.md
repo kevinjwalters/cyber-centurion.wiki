@@ -230,6 +230,11 @@ TODO - LIST A FEW.
 
 TODO - LIST A FEW.
 
+### Software using Cleartext Protocols
+
+TODO - LIST A FEW.
+
+
 ## Further Examples and Reading
 
 ### Inspecting software versions
