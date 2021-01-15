@@ -45,7 +45,7 @@ This in-turn uses the lower-level package management tool [dkpg](https://en.wiki
 
 **Warning**: `apt` and `apt-get` use a confusing and at times risky mix of [filename globbing](https://en.wikipedia.org/wiki/Glob_(programming)) and [regular expression](https://en.wikipedia.org/wiki/Regular_expression). Be very careful if attempting to specify multiple packages using `*`, `?`, `[]` or `|` for removal operations, particularly with the `-y` option which disables interactive prompts.
 
-### Installing software
+### Installing Software
 
 Here is an example of installing the [lynis security auditing tool](https://cisofy.com/lynis/) for Linux/Unix/macOS using `apt`. The dependencies are inspected and any other packages which are needed and not present are installed too.
 
@@ -95,7 +95,7 @@ Processing triggers for menu (2.1.47ubuntu1.16.04.1) ...
 
 Some examples may use `apt-get` which has a [slightly different common-line interface](https://askubuntu.com/questions/445384/what-is-the-difference-between-apt-and-apt-get).
 
-### Removing software
+### Removing Software
 
 `apt remove` can be used to remove one or more packages.
 
@@ -150,7 +150,7 @@ Purging configuration files for lynis (2.1.1-1) ...
 Processing triggers for menu (2.1.47ubuntu1.16.04.1) ...
 ```
 
-### Listing installed software
+### Listing Installed Software
 
 `apt` can list all of the packages but this is likely to be thousands of lines long.
 This operation can be performed by any user, hence the absence of use of `sudo`. 
@@ -200,7 +200,7 @@ zenmap/xenial,now 7.01-2ubuntu2 all [installed]
 zmap/xenial,now 2.1.1-2 i386 [installed]
 ```
 
-### Removing software and Dependencies
+### Removing Software and Dependencies
 
 The file glob `*crack*` will also find relatively harmless libraries which may be used to for password quality
 checks to _improve_ security, for example `libcrack2` and `cracklib-runtime` packages:
