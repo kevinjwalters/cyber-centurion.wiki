@@ -115,4 +115,17 @@ $ getent group admin || echo missing >&2  # send to standard error
 missing
 ```
 
-The `getent` command returns nothing if the group is missing but it does set an exit code which can be inspected or tested for non-zero using the bourne shell's `||` operator.
+The `getent` command returns nothing if the group is missing but it does set an exit code which can be inspected or tested for non-zero using the bourne shell's `||` operator. Unix programs return an integer with `0` being used to indicate success. Other values indicate some type of failure which varies per command and is often documented in the manual page. Here is the **EXIT STATUS** section from `man getent`:
+
+```
+EXIT STATUS
+       One of the following exit values can be returned by getent:
+
+          0         Command completed successfully.
+
+          1         Missing arguments, or database unknown.
+
+          2         One or more supplied key could not be found in the database.
+
+          3         Enumeration not supported on this database.
+```
